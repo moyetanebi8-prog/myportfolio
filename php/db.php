@@ -31,4 +31,4 @@ try {
     exit;
 }
 ?>
-script.js
+

@@ -105,4 +105,3 @@ try {
 
 exit;
 ?>
-db.php
