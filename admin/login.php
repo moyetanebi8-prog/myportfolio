@@ -117,12 +117,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <label for="password">Password</label>
 
-            <input
-                type="password"
-                id="password"
-                name="password"
-                required
-            >
+           <div class="password-wrapper">
+    <input
+        type="password"
+        name="password"
+        id="password"
+        required
+    >
+
+    <button type="button" id="togglePassword" class="password-toggle">
+        <span id="eyeIcon">👁</span>
+    </button>
+</div>
 
             <button type="submit">
                 Login
@@ -135,6 +141,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </a>
 
     </div>
+    <script>
+const passwordInput = document.getElementById("password");
+const toggleButton = document.getElementById("togglePassword");
+const eyeIcon = document.getElementById("eyeIcon");
+
+toggleButton.addEventListener("click", function () {
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeIcon.textContent = "🙈";
+    } else {
+        passwordInput.type = "password";
+        eyeIcon.textContent = "👁";
+    }
+});
+</script>
 
 </body>
 

@@ -1,3 +1,4 @@
+
 CREATE DATABASE IF NOT EXISTS myportfolio_db
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
@@ -10,5 +11,6 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     email VARCHAR(254) NOT NULL,
     subject VARCHAR(150) NOT NULL,
     message TEXT NOT NULL,
+    is_read TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;

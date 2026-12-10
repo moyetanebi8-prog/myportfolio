@@ -38,6 +38,17 @@ if (!$message) {
     exit("Message not found.");
 }
 
+// Automatically mark the message as Read when opened.
+$updateStmt = $pdo->prepare(
+    "UPDATE contact_messages
+     SET is_read = 1
+     WHERE id = :id"
+);
+
+$updateStmt->execute([
+    ":id" => $id
+]);
+
 ?>
 
 <!DOCTYPE html>

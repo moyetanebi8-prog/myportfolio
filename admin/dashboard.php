@@ -1,3 +1,4 @@
+
 <?php
 
 session_start();
@@ -21,13 +22,19 @@ $stmt = $pdo->query(
 );
 $todayMessages = (int) $stmt->fetchColumn();
 
+// Count unread messages.
+$stmt = $pdo->query(
+    "SELECT COUNT(*) FROM contact_messages
+     WHERE is_read = 0"
+);
+$unreadMessages = (int) $stmt->fetchColumn();
+
 // Get the date of the latest message.
 $stmt = $pdo->query(
     "SELECT created_at FROM contact_messages
      ORDER BY created_at DESC
      LIMIT 1"
 );
-
 $latestMessage = $stmt->fetchColumn();
 
 // Get the five most recent messages.
@@ -37,7 +44,6 @@ $stmt = $pdo->query(
      ORDER BY created_at DESC
      LIMIT 5"
 );
-
 $recentMessages = $stmt->fetchAll();
 
 ?>
@@ -48,9 +54,7 @@ $recentMessages = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Admin Dashboard | MyPortfolio</title>
-
     <link rel="stylesheet" href="admin.css">
 </head>
 
@@ -80,30 +84,37 @@ $recentMessages = $stmt->fetchAll();
 
         <section class="stats-grid">
 
-    <div class="stat-card">
-        <h2>Total Messages</h2>
-        <p class="stat-number">
-            <?= $totalMessages ?>
-        </p>
+            <div class="stat-card">
+                <h2>Total Messages</h2>
+                <p class="stat-number"><?= $totalMessages ?></p>
+            </div>
+
+            <div class="stat-card">
+                <h2>Today's Messages</h2>
+                <p class="stat-number"><?= $todayMessages ?></p>
+            </div>
+
+            <div class="stat-card">
+    <h2>Unread Messages</h2>
+    <p class="stat-number"><?= $unreadMessages ?></p>
     </div>
 
-    <div class="stat-card">
-        <h2>Today's Messages</h2>
-        <p class="stat-number">
-            <?= $todayMessages ?>
-        </p>
-    </div>
+            <div class="stat-card">
+                <h2>Latest Message</h2>
+                <p class="stat-number stat-date">
+                    <?= $latestMessage
+                        ? htmlspecialchars($latestMessage, ENT_QUOTES, "UTF-8")
+                        : "No messages" ?>
+                </p>
+            </div>
 
-    <div class="stat-card">
-        <h2>Latest Message</h2>
-        <p class="stat-number stat-date">
-            <?= $latestMessage
-                ? htmlspecialchars($latestMessage, ENT_QUOTES, "UTF-8")
-                : "No messages" ?>
-        </p>
-    </div>
+        </section>
 
-</section>
+        <div style="margin: 20px 0;">
+         <a href="messages.php?unread=1" class="view-all-link">
+           View Unread Messages
+         </a>
+          </div>
 
         <section class="recent-section">
 
@@ -118,7 +129,6 @@ $recentMessages = $stmt->fetchAll();
             <?php if (count($recentMessages) > 0): ?>
 
                 <div class="table-wrapper">
-
                     <table>
                         <thead>
                             <tr>
@@ -130,48 +140,16 @@ $recentMessages = $stmt->fetchAll();
                         </thead>
 
                         <tbody>
-
                             <?php foreach ($recentMessages as $message): ?>
-
                                 <tr>
-                                    <td>
-                                        <?= htmlspecialchars(
-                                            $message["name"],
-                                            ENT_QUOTES,
-                                            "UTF-8"
-                                        ) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars(
-                                            $message["email"],
-                                            ENT_QUOTES,
-                                            "UTF-8"
-                                        ) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars(
-                                            $message["subject"],
-                                            ENT_QUOTES,
-                                            "UTF-8"
-                                        ) ?>
-                                    </td>
-
-                                    <td>
-                                        <?= htmlspecialchars(
-                                            $message["created_at"],
-                                            ENT_QUOTES,
-                                            "UTF-8"
-                                        ) ?>
-                                    </td>
+                                    <td><?= htmlspecialchars($message["name"], ENT_QUOTES, "UTF-8") ?></td>
+                                    <td><?= htmlspecialchars($message["email"], ENT_QUOTES, "UTF-8") ?></td>
+                                    <td><?= htmlspecialchars($message["subject"], ENT_QUOTES, "UTF-8") ?></td>
+                                    <td><?= htmlspecialchars($message["created_at"], ENT_QUOTES, "UTF-8") ?></td>
                                 </tr>
-
                             <?php endforeach; ?>
-
                         </tbody>
                     </table>
-
                 </div>
 
             <?php else: ?>
@@ -193,3 +171,5 @@ $recentMessages = $stmt->fetchAll();
 </body>
 
 </html>
+
+  

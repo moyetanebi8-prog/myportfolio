@@ -1,9 +1,10 @@
+
 <?php
 
-$host = "localhost";
-$dbname = "myportfolio_db";
-$username = "root";
-$password = "";
+$host = "YOUR_DATABASE_HOST";
+$dbname = "YOUR_DATABASE_NAME";
+$username = "YOUR_DATABASE_USERNAME";
+$password = "YOUR_DATABASE_PASSWORD";
 
 $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
 
@@ -15,20 +16,8 @@ $options = [
 
 try {
     $pdo = new PDO($dsn, $username, $password, $options);
-
 } catch (PDOException $e) {
-
     error_log($e->getMessage());
-
     http_response_code(500);
-    header("Content-Type: application/json; charset=UTF-8");
-
-    echo json_encode([
-        "success" => false,
-        "message" => "Database connection failed."
-    ]);
-
-    exit;
+    exit("Database connection failed.");
 }
-?>
-
